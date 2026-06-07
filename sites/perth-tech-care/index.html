@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PerthTechCare — Practical IT Support for Perth Small Businesses</title>
+  <meta name="description" content="Remote and onsite IT support for Perth small businesses. Email, Microsoft 365, Wi-Fi, printers, backups, websites, domains, and day-to-day tech help." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --soft: #64748b;
+      --line: #e2e8f0;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --navy: #0b1220;
+      --green: #16a34a;
+      --shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(248, 250, 252, 0.82);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      font-size: 1.18rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--blue), #38bdf8);
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.25);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 650;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 12px 18px;
+      font-weight: 780;
+      font-size: 0.95rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      color: white;
+      background: var(--blue);
+      box-shadow: 0 16px 34px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-primary:hover { background: var(--blue-dark); }
+
+    .btn-secondary {
+      background: white;
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .hero {
+      padding: 84px 0 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -180px -160px auto auto;
+      width: 520px;
+      height: 520px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(37,99,235,0.16), transparent 64%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.88rem;
+      font-weight: 800;
+      border: 1px solid #dbeafe;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 5vw, 4.65rem);
+      line-height: 0.97;
+      letter-spacing: -0.065em;
+      max-width: 780px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.16rem;
+      max-width: 660px;
+      margin: 24px 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+      color: var(--soft);
+      font-size: 0.94rem;
+      font-weight: 650;
+    }
+
+    .trust-row span {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tick {
+      color: var(--green);
+      font-weight: 950;
+    }
+
+    .hero-card {
+      background: var(--navy);
+      color: white;
+      border-radius: 32px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -80px -90px auto auto;
+      width: 240px;
+      height: 240px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    .hero-card h2 {
+      margin: 0 0 18px;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+    }
+
+    .issue-list {
+      display: grid;
+      gap: 12px;
+      position: relative;
+    }
+
+    .issue {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.11);
+    }
+
+    .issue strong { display: block; }
+    .issue small { color: #cbd5e1; display: block; margin-top: 2px; }
+
+    section { padding: 58px 0; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-end;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.65rem);
+      letter-spacing: -0.05em;
+      line-height: 1.05;
+      max-width: 720px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 410px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: #eff6ff;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      letter-spacing: -0.025em;
+      font-size: 1.12rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .pricing {
+      background: #eef4ff;
+      border-block: 1px solid #dbeafe;
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .price-card {
+      background: white;
+      border: 1px solid #dbeafe;
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+    }
+
+    .price-card.featured {
+      border-color: var(--blue);
+      box-shadow: 0 22px 55px rgba(37, 99, 235, 0.15);
+      transform: translateY(-6px);
+    }
+
+    .price {
+      font-size: 2rem;
+      letter-spacing: -0.05em;
+      font-weight: 900;
+      margin: 8px 0 10px;
+    }
+
+    .price-note { color: var(--soft); font-size: 0.92rem; }
+    .price-card p { color: var(--muted); margin: 12px 0 20px; }
+    .price-card .btn { margin-top: auto; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      counter-reset: step;
+    }
+
+    .step {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      min-height: 160px;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: white;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .step strong { display: block; margin-bottom: 6px; }
+    .step span { color: var(--muted); font-size: 0.94rem; }
+
+    .dark-band {
+      background: var(--navy);
+      color: white;
+      border-radius: 34px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .dark-band h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.65rem);
+      line-height: 1.05;
+      letter-spacing: -0.05em;
+    }
+
+    .dark-band p { color: #cbd5e1; margin: 18px 0 0; }
+
+    .bullets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .bullet {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.11);
+      padding: 13px 14px;
+      border-radius: 14px;
+      font-weight: 720;
+    }
+
+    .faq-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .faq {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .faq strong { display: block; margin-bottom: 8px; }
+    .faq p { margin: 0; color: var(--muted); }
+
+    .contact {
+      padding-bottom: 88px;
+    }
+
+    .contact-box {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-box h2 {
+      margin: 0;
+      font-size: 2.3rem;
+      letter-spacing: -0.055em;
+      line-height: 1.05;
+    }
+
+    .contact-box p { color: var(--muted); }
+
+    .form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 15px;
+      font: inherit;
+      background: #f8fafc;
+      color: var(--ink);
+    }
+
+    textarea { min-height: 120px; resize: vertical; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      color: var(--soft);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .hero-grid,
+      .dark-band,
+      .contact-box { grid-template-columns: 1fr; }
+      .grid-3,
+      .price-grid,
+      .steps,
+      .faq-list { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .hero { padding: 52px 0 34px; }
+      .grid-3,
+      .price-grid,
+      .steps,
+      .faq-list,
+      .form-row,
+      .bullets { grid-template-columns: 1fr; }
+      .hero-card, .dark-band, .contact-box { border-radius: 24px; padding: 24px; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      h1 { font-size: 2.72rem; }
+      .price-card.featured { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">P</span>
+        <span>PerthTechCare</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#process">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="#contact">Free triage call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Perth-based · Remote or onsite</div>
+          <h1>Practical IT support for small businesses — without the jargon.</h1>
+          <p>Remote and onsite help for email, Microsoft 365, Wi-Fi, printers, backups, websites, domains, and day-to-day tech problems.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Book a free 10-minute triage call</a>
+            <a class="btn btn-secondary" href="#pricing">View pricing</a>
+          </div>
+          <div class="trust-row">
+            <span><b class="tick">✓</b> Clear pricing</span>
+            <span><b class="tick">✓</b> No lock-in contracts</span>
+            <span><b class="tick">✓</b> Plain-English help</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Common problems solved">
+          <h2>Tech problems that cost time</h2>
+          <div class="issue-list">
+            <div class="issue"><span>✉️</span><div><strong>Email not working</strong><small>Microsoft 365, domains, DNS, shared inboxes.</small></div></div>
+            <div class="issue"><span>📶</span><div><strong>Wi-Fi or printer issues</strong><small>Office setup, troubleshooting, device connection.</small></div></div>
+            <div class="issue"><span>🌐</span><div><strong>Website/domain confusion</strong><small>Hosting, DNS, access recovery, basic repairs.</small></div></div>
+            <div class="issue"><span>🔒</span><div><strong>Backups and security basics</strong><small>Check what matters before something breaks.</small></div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simple help for the tech jobs small businesses actually need.</h2>
+          <p>Focused support for the annoying issues that slow down real work — not bloated corporate IT packages.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card"><div class="icon">R</div><h3>Remote IT support</h3><p>Email, software, account, domain, Microsoft 365, and general computer issues fixed remotely where possible.</p></article>
+          <article class="card"><div class="icon">O</div><h3>Onsite setup</h3><p>Wi-Fi, printers, office computers, routers, basic network setup, and device troubleshooting around Perth.</p></article>
+          <article class="card"><div class="icon">365</div><h3>Business email & Microsoft 365</h3><p>Mailbox setup, account cleanup, domain records, shared mailboxes, calendars, and practical staff setup.</p></article>
+          <article class="card"><div class="icon">W</div><h3>Website, domain & hosting rescue</h3><p>Help untangling website access, DNS records, hosting accounts, broken email, and old web setups.</p></article>
+          <article class="card"><div class="icon">B</div><h3>Backup & security basics</h3><p>Check whether important files are actually backed up, passwords are sensible, and basic protections are in place.</p></article>
+          <article class="card"><div class="icon">✓</div><h3>Tech health check</h3><p>A plain-English review of the obvious tech risks and annoyances slowing the business down.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2>Clear pricing before the job starts.</h2>
+          <p>Start with a free triage call. If it is a fit, you get a clear fixed price or hourly option before work begins.</p>
+        </div>
+        <div class="price-grid">
+          <article class="price-card">
+            <h3>Free triage call</h3>
+            <div class="price">$0</div>
+            <div class="price-note">10 minutes</div>
+            <p>Understand the issue, confirm whether it is a quick fix, and decide the best next step.</p>
+            <a class="btn btn-secondary" href="#contact">Start here</a>
+          </article>
+          <article class="price-card featured">
+            <h3>Remote Quick Fix</h3>
+            <div class="price">$99</div>
+            <div class="price-note">Up to 45 minutes</div>
+            <p>Focused remote help for email, software, account, domain, or computer issues.</p>
+            <a class="btn btn-primary" href="#contact">Request remote help</a>
+          </article>
+          <article class="price-card">
+            <h3>Onsite Visit</h3>
+            <div class="price">$149</div>
+            <div class="price-note">First hour</div>
+            <p>Local Perth visit for setup, troubleshooting, Wi-Fi, printers, and office tech.</p>
+            <a class="btn btn-secondary" href="#contact">Request onsite help</a>
+          </article>
+          <article class="price-card">
+            <h3>Tech Health Check</h3>
+            <div class="price">$249</div>
+            <div class="price-note">Plain-English report</div>
+            <p>Backup, email, devices, Wi-Fi, passwords, and risk review with a simple action list.</p>
+            <a class="btn btn-secondary" href="#contact">Book health check</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p>No mystery process. Just scope the problem, agree the price, fix what can be fixed, and explain what changed.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><strong>Tell me what is going wrong</strong><span>Send the issue, device, account, or business impact.</span></div>
+          <div class="step"><strong>Free triage call</strong><span>Quickly confirm whether it is remote, onsite, or specialist work.</span></div>
+          <div class="step"><strong>Clear quote</strong><span>You know the price before the job starts.</span></div>
+          <div class="step"><strong>Remote or onsite fix</strong><span>Resolve the issue with practical, focused support.</span></div>
+          <div class="step"><strong>Plain-English summary</strong><span>You know what was fixed and what to watch next.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="dark-band">
+          <div>
+            <h2>Built for businesses that want practical help, not a corporate IT contract.</h2>
+            <p>If you have 1–15 staff, a home office, or a small local operation, you probably do not need a full managed IT contract. You need someone who can explain the problem clearly, fix what can be fixed, and tell you when something needs a specialist.</p>
+          </div>
+          <div class="bullets">
+            <div class="bullet">Perth-based</div>
+            <div class="bullet">Remote-first when possible</div>
+            <div class="bullet">Onsite when needed</div>
+            <div class="bullet">No lock-in contracts</div>
+            <div class="bullet">Plain-English explanations</div>
+            <div class="bullet">Honest scope boundaries</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head"><h2>FAQ</h2><p>Simple answers before you book.</p></div>
+        <div class="faq-list">
+          <div class="faq"><strong>Do you support home users?</strong><p>Yes, if the job is practical and scoped clearly. Priority is small business and home office support.</p></div>
+          <div class="faq"><strong>Do you offer 24/7 support?</strong><p>No. This is practical local support, not an enterprise helpdesk.</p></div>
+          <div class="faq"><strong>Can you fix everything?</strong><p>No. If something needs a specialist provider, I will say so instead of wasting your time.</p></div>
+          <div class="faq"><strong>Do you do cybersecurity?</strong><p>Basic security hygiene only: passwords, backups, updates, account setup, and obvious risk checks.</p></div>
+          <div class="faq"><strong>Do you do websites?</strong><p>Yes for small fixes, hosting/domain/email confusion, simple websites, and practical repairs.</p></div>
+          <div class="faq"><strong>What areas do you cover?</strong><p>Remote support can be anywhere. Onsite support starts around Perth metro and can be scoped by suburb.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-box">
+        <div>
+          <h2>Got a tech issue slowing the business down?</h2>
+          <p>Send the problem and start with a free 10-minute triage call. If it is not a fit, you will get pointed in the right direction.</p>
+          <p><strong>Best first message:</strong> what is broken, what device/account it affects, and how urgent it is.</p>
+        </div>
+        <form class="form">
+          <div class="form-row">
+            <input aria-label="Name" placeholder="Name" />
+            <input aria-label="Business name" placeholder="Business name" />
+          </div>
+          <div class="form-row">
+            <input aria-label="Email" placeholder="Email" type="email" />
+            <input aria-label="Phone" placeholder="Phone" />
+          </div>
+          <select aria-label="Support type">
+            <option>Remote or onsite?</option>
+            <option>Remote support</option>
+            <option>Onsite support</option>
+            <option>Not sure yet</option>
+          </select>
+          <textarea aria-label="Issue" placeholder="What is going wrong?"></textarea>
+          <button class="btn btn-primary" type="button">Request free triage call</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© PerthTechCare. Practical IT support for small businesses.</span>
+      <span>Perth, Western Australia · Clear pricing · No lock-in contracts</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOVA Dev Shop | AI Enabled Websites, Apps and Automation in Perth</title>
+  <meta name="description" content="Perth AI enabled development shop for websites, internal tools, automations, chatbots and MVP builds. Practical software shipped fast for small businesses.">
+  <style>
+    :root{
+      --bg:#f2f1ed;
+      --surface:#e6e5e0;
+      --surface2:#ebeae5;
+      --ink:#26251e;
+      --muted:rgba(38,37,30,.62);
+      --soft:rgba(38,37,30,.10);
+      --accent:#f54e00;
+      --good:#1f8a65;
+      --code:#171713;
+      --line:rgba(38,37,30,.14);
+      --lav:#c0a8dd;
+      --blue:#9fbbe0;
+      --sage:#9fc9a2;
+      --peach:#dfa88f;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.45}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1160px,calc(100% - 32px));margin:0 auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(242,241,237,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--soft)}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.04em}
+    .mark{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;box-shadow:0 0 0 1px var(--soft),0 12px 30px rgba(0,0,0,.18)}
+    .links{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:14px;font-weight:600}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 16px;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;box-shadow:0 0 0 1px var(--soft);transition:.18s ease}
+    .btn:hover{transform:translateY(-1px);background:#000}
+    .btn.secondary{background:var(--surface2);color:var(--ink)}
+    .hero{padding:86px 0 54px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+    .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--soft);background:var(--surface2);border-radius:999px;padding:7px 10px;color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(31,138,101,.12)}
+    h1{font-size:clamp(44px,8vw,82px);line-height:.96;letter-spacing:-.075em;margin:22px 0 18px;max-width:820px}
+    .lead{font-size:clamp(18px,2vw,22px);color:var(--muted);max-width:650px;margin:0 0 26px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+    .trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;color:var(--muted);font-size:13px}
+    .trust span{border:1px solid var(--soft);border-radius:999px;padding:7px 10px;background:rgba(255,255,255,.24)}
+    .terminal{background:var(--code);color:#e9e5d7;border-radius:20px;padding:18px;box-shadow:rgba(0,0,0,.14) 0 28px 70px,rgba(0,0,0,.1) 0 14px 32px,0 0 0 1px rgba(38,37,30,.1);overflow:hidden}
+    .terminal-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:13px;margin-bottom:16px;color:rgba(233,229,215,.64);font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .lights{display:flex;gap:6px}.lights i{display:block;width:10px;height:10px;border-radius:50%;background:#ef6a5f}.lights i:nth-child(2){background:#f6c659}.lights i:nth-child(3){background:#58c36b}
+    .cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.8;color:rgba(233,229,215,.88)}
+    .cmd b{color:#fff}.cmd .orange{color:#ff8a4b}.cmd .green{color:#8ce0a8}.cmd .blue{color:#9fc9ff}.cmd .purple{color:#d5b7ff}
+    .section{padding:58px 0;border-top:1px solid var(--soft)}
+    .section h2{font-size:clamp(32px,5vw,56px);letter-spacing:-.06em;line-height:1;margin:0 0 12px}
+    .section-intro{color:var(--muted);font-size:18px;max-width:720px;margin:0 0 28px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{background:var(--surface);border:1px solid var(--soft);border-radius:18px;padding:22px;min-height:220px;box-shadow:0 0 0 1px rgba(255,255,255,.18) inset}
+    .card h3{font-size:22px;line-height:1.05;letter-spacing:-.04em;margin:14px 0 10px}.card p{color:var(--muted);margin:0}.icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-weight:900;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.price{font-size:42px;letter-spacing:-.06em;font-weight:900;margin:12px 0 6px}.small{color:var(--muted);font-size:14px}.list{padding:0;margin:18px 0 0;list-style:none}.list li{border-top:1px solid var(--soft);padding:10px 0;color:var(--muted)}
+    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{border:1px solid var(--soft);background:rgba(255,255,255,.22);border-radius:16px;padding:18px}.step strong{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;margin-bottom:18px}.step h3{margin:0 0 8px;font-size:18px}.step p{margin:0;color:var(--muted);font-size:14px}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}.panel{background:var(--ink);color:var(--bg);border-radius:24px;padding:28px;position:relative;overflow:hidden}.panel:after{content:"";position:absolute;right:-80px;top:-80px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,var(--accent),transparent 62%);opacity:.5}.panel h2{color:var(--bg)}.panel p{color:rgba(242,241,237,.72)}
+    .audit{background:var(--surface2);border:1px solid var(--soft);border-radius:24px;padding:28px}.audit label{display:block;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}.audit .fake-input{background:var(--bg);border:1px solid var(--soft);border-radius:12px;padding:14px;color:var(--muted);margin-bottom:12px}.audit .fake-button{background:var(--accent);color:white;border-radius:12px;padding:14px;text-align:center;font-weight:900}
+    footer{padding:34px 0;color:var(--muted);border-top:1px solid var(--soft);font-size:14px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    @media(max-width:880px){.hero,.split{grid-template-columns:1fr}.grid,.offers{grid-template-columns:1fr 1fr}.process{grid-template-columns:1fr 1fr}.links{display:none}.terminal{order:-1}}
+    @media(max-width:560px){.grid,.offers,.process{grid-template-columns:1fr}.hero{padding-top:44px}.btn{width:100%}.hero-actions{display:grid}.card{min-height:auto}}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#top"><span class="mark">AI</span><span>NOVA Dev Shop</span></a>
+      <div class="links">
+        <a href="#services">Services</a><a href="#offers">Offers</a><a href="#process">Process</a><a href="#contact">Contact</a>
+      </div>
+      <a class="btn secondary" href="mailto:Mattdonnelly@yahoo.com.au?subject=AI%20Dev%20Shop%20Project">Start a build</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div>
+        <span class="pill"><span class="dot"></span> Perth AI enabled dev shop</span>
+        <h1>Websites, apps and automations shipped with AI speed.</h1>
+        <p class="lead">We build practical software for small businesses: fast websites, internal tools, customer chatbots, lead capture systems and MVPs that can be tested this week.</p>
+        <div class="hero-actions">
+          <a class="btn" href="mailto:Mattdonnelly@yahoo.com.au?subject=I%20need%20an%20AI%20enabled%20build">Get a fixed quote</a>
+          <a class="btn secondary" href="#offers">See starter packages</a>
+        </div>
+        <div class="trust"><span>Perth local</span><span>AUD fixed pricing</span><span>Static sites to SaaS MVPs</span><span>Automation first</span></div>
+      </div>
+      <div class="terminal" aria-label="AI dev shop console mockup">
+        <div class="terminal-top"><div class="lights"><i></i><i></i><i></i></div><span>nova-build-agent</span></div>
+        <div class="cmd">
+          <div><span class="orange">client</span> = "Perth small business"</div>
+          <div><span class="blue">problem</span> = "manual admin + weak website"</div>
+          <div><span class="purple">agent.plan()</span> - site, CRM, chatbot, follow ups</div>
+          <div><span class="green">ship</span> = landing page + automation in 7 days</div>
+          <br>
+          <div><b>[OK]</b> no bloated agency scope</div>
+          <div><b>[OK]</b> real build, real test, real handover</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="wrap">
+        <h2>What we build</h2>
+        <p class="section-intro">AI is not the product. The product is saved time, better leads and software that actually gets used.</p>
+        <div class="grid">
+          <article class="card"><div class="icon">01</div><h3>AI enabled websites</h3><p>High converting static or CMS websites with chat, quote forms, lead capture and analytics.</p></article>
+          <article class="card"><div class="icon">02</div><h3>Business automations</h3><p>Email summaries, quote follow ups, Google Sheets workflows, CRM updates and admin shortcuts.</p></article>
+          <article class="card"><div class="icon">03</div><h3>Internal tools</h3><p>Small dashboards, stock trackers, job boards, reporting panels and technician tools.</p></article>
+          <article class="card"><div class="icon">04</div><h3>Chatbots and agents</h3><p>Customer support assistants, FAQ bots, booking triage and private business knowledge agents.</p></article>
+          <article class="card"><div class="icon">05</div><h3>MVP product builds</h3><p>Clickable prototypes and lean SaaS slices for founders who need proof before spending big.</p></article>
+          <article class="card"><div class="icon">06</div><h3>AI workflow setup</h3><p>Tool selection, prompt systems, local models, OpenAI-compatible APIs and team handover docs.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="offers" class="section">
+      <div class="wrap">
+        <h2>Starter offers</h2>
+        <p class="section-intro">Fixed-scope packages for businesses that want a useful result without agency bloat.</p>
+        <div class="offers">
+          <article class="card"><span class="pill">Fast cash site</span><h3>AI Lead Site</h3><div class="price">$699</div><p class="small">One page website, quote form, analytics and AI-written service copy.</p><ul class="list"><li>1 landing page</li><li>Mobile-first design</li><li>Contact and quote CTA</li><li>Delivery: 3-5 days</li></ul></article>
+          <article class="card"><span class="pill">Best seller</span><h3>Automation Sprint</h3><div class="price">$1,499</div><p class="small">One annoying workflow replaced with a simple AI assisted automation.</p><ul class="list"><li>Workflow mapping</li><li>Zapier/n8n or custom script</li><li>Email or sheet integration</li><li>Delivery: 1 week</li></ul></article>
+          <article class="card"><span class="pill">MVP</span><h3>AI Tool Build</h3><div class="price">$3k+</div><p class="small">A small app or internal tool with login, database and AI feature.</p><ul class="list"><li>Lean product scope</li><li>Next.js or static plus backend</li><li>OpenAI-compatible model support</li><li>Delivery: 2-4 weeks</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="section">
+      <div class="wrap">
+        <h2>Simple build process</h2>
+        <div class="process">
+          <div class="step"><strong>1</strong><h3>Find the money problem</h3><p>Pick the task that costs time, loses leads or blocks sales.</p></div>
+          <div class="step"><strong>2</strong><h3>Scope the smallest win</h3><p>No giant roadmap. One useful result that can ship fast.</p></div>
+          <div class="step"><strong>3</strong><h3>Build and test</h3><p>We create the page, tool or automation and test the real workflow.</p></div>
+          <div class="step"><strong>4</strong><h3>Handover</h3><p>You get files, hosting notes, access steps and clear next upgrades.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="wrap split">
+        <div class="panel">
+          <h2>Need an AI enabled build?</h2>
+          <p>Send the business name, the problem, and what you want automated or improved. We will reply with the smallest fixed-scope build that makes sense.</p>
+          <a class="btn" href="mailto:Mattdonnelly@yahoo.com.au?subject=AI%20Dev%20Shop%20Quote&body=Business%20name:%0AWebsite:%0AProblem%20to%20solve:%0ABudget:%0ATimeline:">Email the brief</a>
+        </div>
+        <div class="audit">
+          <label>Quick project brief</label>
+          <div class="fake-input">Business website or tool URL</div>
+          <div class="fake-input">What is wasting time or losing leads?</div>
+          <div class="fake-input">What would a win look like this week?</div>
+          <div class="fake-button">Send brief by email</div>
+          <p class="small">Static demo form for HTML hosting. Connect to Formspree, Netlify Forms or a CRM when hosted.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot"><span>NOVA Dev Shop - AI enabled software builds in Perth, WA.</span><span>Websites | Automations | Apps | Agents</span></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Support Agent MVP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <p class="eyebrow">NOVA / Matt internal tool</p>
+      <h1>Customer Support Agent MVP</h1>
+      <p>Paste a customer message. The agent classifies intent, scores urgency, retrieves relevant knowledge, drafts a reply, and creates a manual-review ticket.</p>
+    </section>
+
+    <section class="panel grid">
+      <label>
+        Customer email / name
+        <input id="customer" value="customer@example.com">
+      </label>
+      <label>
+        Preset
+        <select id="preset">
+          <option value="lead">Website lead problem</option>
+          <option value="pricing">Pricing enquiry</option>
+          <option value="hydro">Hydro sensor support</option>
+          <option value="complaint">Complaint / escalation</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="panel">
+      <label>
+        Customer message
+        <textarea id="message" rows="8"></textarea>
+      </label>
+      <button id="run">Draft support response</button>
+    </section>
+
+    <section class="results">
+      <article class="card">
+        <h2>Ticket</h2>
+        <dl id="ticketMeta"></dl>
+      </article>
+      <article class="card">
+        <h2>Draft reply</h2>
+        <pre id="reply"></pre>
+        <button id="copyReply">Copy reply</button>
+      </article>
+      <article class="card">
+        <h2>Knowledge used</h2>
+        <ul id="knowledge"></ul>
+      </article>
+      <article class="card">
+        <h2>Ticket JSON</h2>
+        <pre id="json"></pre>
+      </article>
+    </section>
+  </main>
+
+  <script src="support_agent.logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

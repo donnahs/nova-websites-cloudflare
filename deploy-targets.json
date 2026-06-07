@@ -1,0 +1,83 @@
+[
+  {
+    "name": "hub",
+    "title": "NOVA Websites Hub",
+    "cloudflare_pages_project": "matt-hub",
+    "root_directory": "sites/hub",
+    "build_command": "",
+    "build_output_directory": "/",
+    "suggested_subdomain": "hub.mattdonnelly.dev"
+  },
+  {
+    "name": "ai-enabled-dev-shop",
+    "title": "AI Enabled Dev Shop",
+    "cloudflare_pages_project": "matt-ai-enabled-dev-shop",
+    "root_directory": "sites/ai-enabled-dev-shop",
+    "build_command": "",
+    "build_output_directory": "/",
+    "suggested_subdomain": "ai-enabled-dev-shop.mattdonnelly.dev"
+  },
+  {
+    "name": "perth-tech-care",
+    "title": "PerthTechCare",
+    "cloudflare_pages_project": "matt-perth-tech-care",
+    "root_directory": "sites/perth-tech-care",
+    "build_command": "",
+    "build_output_directory": "/",
+    "suggested_subdomain": "perth-tech-care.mattdonnelly.dev"
+  },
+  {
+    "name": "game-design",
+    "title": "Game Design Business",
+    "cloudflare_pages_project": "matt-game-design",
+    "root_directory": "sites/game-design",
+    "build_command": "",
+    "build_output_directory": "/",
+    "suggested_subdomain": "game-design.mattdonnelly.dev"
+  },
+  {
+    "name": "perth-it-business",
+    "title": "Perth IT Business",
+    "cloudflare_pages_project": "matt-perth-it-business",
+    "root_directory": "sites/perth-it-business",
+    "build_command": "",
+    "build_output_directory": "/",
+    "suggested_subdomain": "perth-it-business.mattdonnelly.dev"
+  },
+  {
+    "name": "pokemon-tcg-blog",
+    "title": "Pokemon TCG Blog",
+    "cloudflare_pages_project": "matt-pokemon-tcg-blog",
+    "root_directory": "sites/pokemon-tcg-blog",
+    "build_command": "",
+    "build_output_directory": "/",
+    "suggested_subdomain": "pokemon-tcg-blog.mattdonnelly.dev"
+  },
+  {
+    "name": "cyber-security-blog",
+    "title": "Cyber Security Blog",
+    "cloudflare_pages_project": "matt-cyber-security-blog",
+    "root_directory": "sites/cyber-security-blog",
+    "build_command": "",
+    "build_output_directory": "/",
+    "suggested_subdomain": "cyber-security-blog.mattdonnelly.dev"
+  },
+  {
+    "name": "customer-support-agent",
+    "title": "Customer Support Agent",
+    "cloudflare_pages_project": "matt-customer-support-agent",
+    "root_directory": "sites/customer-support-agent",
+    "build_command": "",
+    "build_output_directory": "/",
+    "suggested_subdomain": "customer-support-agent.mattdonnelly.dev"
+  },
+  {
+    "name": "lead-rescue",
+    "title": "Lead Rescue",
+    "cloudflare_pages_project": "matt-lead-rescue",
+    "root_directory": "sites/lead-rescue",
+    "build_command": "",
+    "build_output_directory": "/",
+    "suggested_subdomain": "lead-rescue.mattdonnelly.dev"
+  }
+]

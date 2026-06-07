@@ -1,0 +1,16 @@
+# local/editor
+.DS_Store
+*.log
+.env
+.env.*
+
+# packages/build junk
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.zip
+
+# Cloudflare local state
+.wrangler/
