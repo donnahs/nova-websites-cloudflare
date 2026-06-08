@@ -153,3 +153,31 @@ If the domain is managed in Cloudflare, DNS + SSL are handled automatically.
 ## Rule
 
 Do not buy 5 domains yet. Launch under one domain first. Buy niche domains only after a site gets leads.
+
+
+## Launch-ready site notes
+
+This monorepo now contains 9 independent static sites under `sites/`.
+
+Recommended first deploy order:
+
+1. `sites/customer-support-agent` — fastest $150-$299 setup offer.
+2. `sites/lead-rescue` — $299 audit / $999 setup local lead capture offer.
+3. `sites/perth-tech-care` and `sites/perth-it-business` — local Perth service credibility.
+4. `sites/ai-enabled-dev-shop` — proof of AI-enabled build capability.
+5. Content/support sites: `pokemon-tcg-blog`, `cyber-security-blog`, `game-design`.
+6. `sites/hub` — public/internal index once domains/subdomains exist.
+
+Cloudflare Pages settings for each site:
+
+- Framework preset: None
+- Build command: blank
+- Root directory: the relevant `sites/<name>` folder
+- Build output directory: `/`
+
+Run before deployment:
+
+```bash
+python3 scripts/validate-sites.py
+python3 -m http.server 8899
+```
