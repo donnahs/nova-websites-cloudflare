@@ -1,132 +1,29 @@
 <!doctype html>
-<html lang='en'>
+<html lang="en-AU">
 <head>
-  <meta charset='utf-8'>
-  <meta name='viewport' content='width=device-width, initial-scale=1'>
-  <title>Matt Donnelly Game Design</title>
-  <meta name='description' content='I design playable loops, card systems, RPG mechanics, prototype tools, and technical game documents for indie teams, educators, and solo creators.'>
-  <link rel='preconnect' href='https://fonts.googleapis.com'>
-  <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
-  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Azeret+Mono:wght@400;500&display=swap' rel='stylesheet'>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GameDev Forge Notes | Solo Prototypes and TCG Tools</title>
+  <meta name="description" content="Game design notes, browser prototypes, VR tabletop experiments, and solo-builder product thinking from Matt Donnelly and NOVA.">
   <style>
-    :root {
-      --bg: #000000; --surface: rgba(255,255,255,.08); --text: #ffffff; --muted: #a6a6a6; --accent: #0099ff;
-      --shadow: 0 0 0 1px rgba(255,255,255,.14), 0 24px 80px rgba(0,0,0,.28); --max: 1160px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); }
-    a { color: inherit; text-decoration: none; }
-    .noise { position: fixed; inset: 0; pointer-events:none; opacity:.055; background-image: radial-gradient(circle at 1px 1px, var(--text) 1px, transparent 0); background-size: 24px 24px; }
-    header { position: sticky; top: 0; z-index: 5; backdrop-filter: blur(18px); background: color-mix(in srgb, var(--bg) 84%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent); }
-    .nav { max-width: var(--max); margin: auto; display:flex; align-items:center; justify-content:space-between; min-height:72px; padding:0 22px; }
-    .brand { font-weight:700; letter-spacing:-.04em; display:flex; align-items:center; gap:10px; }
-    .mark { width:28px; height:28px; border-radius:9px; background:var(--accent); box-shadow:0 0 32px color-mix(in srgb, var(--accent) 42%, transparent); }
-    nav { display:flex; gap:22px; color:var(--muted); font-size:14px; font-weight:500; }
-    nav a:hover { color:var(--text); }
-    .hero { max-width: var(--max); margin:auto; padding:96px 22px 72px; display:grid; grid-template-columns: 1.08fr .92fr; gap:44px; align-items:center; }
-    .kicker { color: var(--accent); font-family: 'JetBrains Mono','Azeret Mono','Geist Mono',monospace; text-transform: uppercase; letter-spacing:.12em; font-size:12px; font-weight:700; }
-    h1 { font-size: clamp(46px, 7vw, 92px); line-height:.92; margin:18px 0 22px; letter-spacing:-.07em; text-wrap:balance; }
-    .hero p { font-size: clamp(17px, 2vw, 21px); line-height:1.55; color:var(--muted); max-width:690px; }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
-    .btn { min-height:46px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; padding:0 20px; font-weight:700; box-shadow: var(--shadow); }
-    .btn.primary { background: var(--text); color: var(--bg); }
-    .btn.secondary { background: var(--surface); color: var(--text); }
-    .panel { min-height: 430px; background: var(--surface); border-radius: 28px; box-shadow: var(--shadow); padding:22px; position:relative; overflow:hidden; }
-    .panel:before { content:''; position:absolute; width:280px; height:280px; right:-80px; top:-70px; border-radius:50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 62%, transparent), transparent 67%); filter: blur(5px); opacity:.75; }
-    .mock-window { position:relative; z-index:1; border-radius:20px; background: color-mix(in srgb, var(--bg) 82%, var(--surface)); box-shadow: var(--shadow); overflow:hidden; }
-    .bar { display:flex; gap:7px; padding:14px; border-bottom:1px solid color-mix(in srgb, var(--text) 12%, transparent); }
-    .dot { width:10px; height:10px; border-radius:50%; background:var(--accent); opacity:.8; }
-    .mock-body { padding:22px; display:grid; gap:14px; }
-    .line { height:14px; border-radius:999px; background: color-mix(in srgb, var(--text) 18%, transparent); }
-    .line.big { height:58px; border-radius:16px; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 15%, transparent)); }
-    .mini-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
-    .mini { height:92px; border-radius:18px; background: color-mix(in srgb, var(--text) 9%, transparent); border:1px solid color-mix(in srgb, var(--text) 12%, transparent); }
-    .section { max-width: var(--max); margin:auto; padding:76px 22px; }
-    .section-head { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:26px; }
-    h2 { font-size: clamp(32px, 4vw, 56px); line-height:1; letter-spacing:-.055em; margin:0; max-width:720px; }
-    .section-head p { color:var(--muted); max-width:390px; line-height:1.55; }
-    .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-    .card { padding:22px; border-radius:22px; background:var(--surface); box-shadow:var(--shadow); min-height:244px; }
-    .number { color:var(--accent); font-family:'JetBrains Mono','Azeret Mono','Geist Mono',monospace; font-size:12px; font-weight:700; }
-    .card h3 { font-size:21px; letter-spacing:-.035em; margin:42px 0 12px; }
-    .card p { color:var(--muted); line-height:1.55; margin:0; }
-    .strip { display:grid; gap:12px; }
-    .strip-item { display:grid; grid-template-columns: 220px 1fr; gap:20px; padding:20px 0; border-bottom:1px solid color-mix(in srgb, var(--text) 14%, transparent); }
-    .strip-item strong { color:var(--accent); }
-    .strip-item span { color:var(--muted); line-height:1.55; }
-    blockquote { margin:0; padding:44px; border-radius:28px; background:var(--surface); box-shadow:var(--shadow); font-size:clamp(28px,4vw,54px); line-height:1.05; letter-spacing:-.055em; }
-    footer { max-width: var(--max); margin:auto; padding:40px 22px 70px; color:var(--muted); display:flex; justify-content:space-between; gap:20px; border-top:1px solid color-mix(in srgb, var(--text) 14%, transparent); }
-    @media (max-width: 900px) { .hero { grid-template-columns:1fr; padding-top:62px; } nav { display:none; } .cards { grid-template-columns:1fr 1fr; } .section-head { display:block; } }
-    @media (max-width: 620px) { .cards { grid-template-columns:1fr; } .strip-item { grid-template-columns:1fr; gap:6px; } footer { display:block; } .panel { min-height:310px; } }
-  </style>
+    :root{--bg:#071018;--panel:#101b2a;--panel2:#14243a;--text:#f5f7fb;--muted:#a8b3c7;--line:rgba(255,255,255,.12);--accent:#46f0a8;--accent2:#6ee7ff;--max:1120px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at top left,rgba(70,240,168,.14),transparent 34%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;line-height:1.55}a{color:inherit}.wrap{width:min(var(--max),calc(100% - 28px));margin:auto}.top{position:sticky;top:0;z-index:10;background:rgba(7,16,24,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:950;letter-spacing:-.04em;text-decoration:none}.links{display:flex;gap:14px;flex-wrap:wrap}.links a{color:var(--muted);text-decoration:none;font-weight:800;font-size:14px}.links a:hover{color:var(--text)}.hero{padding:70px 0 34px;display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:center}.kicker{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:7px 10px;color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:950}.kicker:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(70,240,168,.12)}h1{font-size:clamp(38px,7vw,76px);line-height:.96;letter-spacing:-.07em;margin:18px 0}h2{font-size:clamp(28px,4vw,48px);line-height:1;letter-spacing:-.05em;margin:0 0 12px}h3{letter-spacing:-.03em}p{color:var(--muted);max-width:760px}.lead{font-size:clamp(17px,2vw,21px)}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 18px;background:var(--accent);color:#06120c;text-decoration:none;font-weight:950;box-shadow:0 18px 60px rgba(70,240,168,.18)}.btn.secondary{background:var(--panel2);color:var(--text);box-shadow:0 0 0 1px var(--line)}.panel,.card{background:linear-gradient(135deg,rgba(16,27,42,.96),rgba(10,20,33,.96));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 22px 70px rgba(0,0,0,.24)}.section{padding:42px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid.two{grid-template-columns:repeat(2,1fr)}.card{min-height:210px}.card b,.price{color:var(--accent);font-size:26px;display:block;margin-bottom:8px}.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}.list li{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--muted)}.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.proof div{border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(255,255,255,.04)}.proof strong{display:block;font-size:24px;color:var(--text)}.cta{margin:48px 0;padding:28px;border-radius:26px;background:linear-gradient(135deg,rgba(70,240,168,.2),rgba(110,231,255,.12));border:1px solid rgba(70,240,168,.35)}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}.mock{min-height:340px;display:grid;gap:12px}.bar{height:14px;border-radius:999px;background:rgba(255,255,255,.16)}.block{border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--line)}@media(max-width:860px){.hero,.grid,.grid.two,.proof{grid-template-columns:1fr}.links{display:none}.hero{padding-top:42px}.card{min-height:auto}}
+</style>
 </head>
 <body>
-  <div class='noise'></div>
-  <header><div class='nav'><a class='brand' href='#top'><span class='mark'></span>Matt Donnelly Game Design</a><nav><a href='#services'>Services</a><a href='#process'>Process</a><a href='#portfolio'>Portfolio</a><a href='#contact'>Contact</a></nav></div></header>
-  <main id='top'>
-    <section class='hero'>
-      <div>
-        <div class='kicker'>Perth game systems, prototypes, and tabletop-digital design</div>
-        <h1>Game systems that feel good before they look expensive.</h1>
-        <p>I design playable loops, card systems, RPG mechanics, prototype tools, and technical game documents for indie teams, educators, and solo creators.</p>
-        <div class='actions'><a class='btn primary' href='mailto:Mattdonnelly@yahoo.com.au'>Start a prototype brief</a><a class='btn secondary' href='#services'>See design services</a></div>
-      </div>
-      <aside class='panel' aria-label='Website visual preview'>
-        <div class='mock-window'>
-          <div class='bar'><span class='dot'></span><span class='dot'></span><span class='dot'></span></div>
-          <div class='mock-body'><div class='line big'></div><div class='line' style='width:86%'></div><div class='line' style='width:62%'></div><div class='mini-grid'><div class='mini'></div><div class='mini'></div><div class='mini'></div><div class='mini'></div></div></div>
-        </div>
-      </aside>
+  <header class="top"><nav class="wrap"><a class="brand" href="../hub/">← NOVA Websites</a><div class="links"><a href="#offer">Offer</a><a href="#proof">Proof</a><a href="#contact">Contact</a></div></nav></header>
+  <main>
+    <section class="hero wrap">
+      <div><span class="kicker">Fun to product pipeline</span><h1>Game design notes that feed real tools, products, and portfolio proof.</h1><p class="lead">A focused site for solo prototypes, tabletop/card-game ideas, browser demos, and practical lessons that can become ForgeTable or MakerTech products.</p><div class="actions"><a class="btn" href="mailto:Mattdonnelly@yahoo.com.au?subject=GameDev Forge prototype">Discuss a prototype</a><a class="btn secondary" href="#offer">View ideas</a></div></div>
+      <aside class="panel mock" aria-label="Launch preview"><div class="bar" style="width:44%"></div><div class="block" style="height:92px"></div><div class="grid two"><div class="block" style="height:98px"></div><div class="block" style="height:98px"></div></div><div class="bar" style="width:72%"></div><div class="bar" style="width:58%"></div></aside>
     </section>
-    <section class='section' id='services'>
-      <div class='section-head'><h2>Built around practical outcomes, not filler pages.</h2><p>Each section is written as draft sales/content copy Matt can refine and publish.</p></div>
-      <div class='cards'>
-  <article class='card'>
-    <span class='number'>01</span>
-    <h3>Game Design Docs</h3>
-    <p>Clear GDDs, mechanics specs, player loops, economies, balancing notes, and production-ready feature briefs.</p>
-  </article>
-
-  <article class='card'>
-    <span class='number'>02</span>
-    <h3>Playable Prototypes</h3>
-    <p>Fast HTML/JS, Unity, Godot, or paper-first prototypes to prove whether the core loop is worth building.</p>
-  </article>
-
-  <article class='card'>
-    <span class='number'>03</span>
-    <h3>TCG / Card Systems</h3>
-    <p>Starter decks, card taxonomies, rarity curves, prize maps, turn structure, combat math, and balance testing.</p>
-  </article>
-
-  <article class='card'>
-    <span class='number'>04</span>
-    <h3>Technical Implementation</h3>
-    <p>Developer-friendly specs for programmers: state machines, data schemas, combat formulas, and test cases.</p>
-  </article>
-      </div>
-    </section>
-    <section class='section' id='process'>
-      <div class='section-head'><h2>Use this site as a first public proof asset.</h2><p>Ship now, then replace draft copy with real photos, case studies, articles, or offers.</p></div>
-      <div class='strip'>
-  <div class='strip-item'>
-    <strong>Prototype Sprint</strong>
-    <span>A one-week sprint that turns a loose idea into a playable slice, a design doc, and a next-build checklist.</span>
-  </div>
-
-  <div class='strip-item'>
-    <strong>Systems Audit</strong>
-    <span>Already have a game? I can audit the loop, progression, onboarding, economy, or battle system and give practical fixes.</span>
-  </div>
-
-  <div class='strip-item'>
-    <strong>Best fit</strong>
-    <span>Indie teams, solo devs, tabletop creators, educators, and businesses wanting interactive training or simulation.</span>
-  </div></div>
-    </section>
-    <section class='section'><blockquote>If the loop is boring in grey boxes, art will not save it.</blockquote></section>
+    <section class="section wrap" id="offer"><h2>Game design notes that turn prototypes into useful assets.</h2><div class="grid">
+<article class="card"><b>01</b><h3>Prototype breakdowns</h3><p>Small playable loops, what was tested, what failed, and what gets cut before scope explodes.</p></article>
+<article class="card"><b>02</b><h3>Maker-friendly tools</h3><p>Card-game helpers, RPG starters, VR tabletop experiments, and browser-first demos that double as portfolio proof.</p></article>
+<article class="card"><b>03</b><h3>ForgeTable bridge</h3><p>Use game-dev thinking to create TCG training tools, printable products, match logs, and local-first apps.</p></article>
+</div></section><section class="section wrap" id="proof"><h2>Starter article queue</h2><ul class="list"><li>How to design a tiny TCG-like battle loop.</li><li>Why most solo game projects die from scope.</li><li>Browser prototypes before engines: when it works.</li><li>Turning a fun prototype into a sellable tool.</li></ul></section>
+    <section class="wrap cta" id="contact"><h2>Ship it small. Prove it with one real customer.</h2><p>Built by Matt + NOVA as a lean Perth-first launch asset. For paid work, start with a fixed-scope setup, demo, or audit — no bloated agency package.</p><div class="actions"><a class="btn" href="mailto:Mattdonnelly@yahoo.com.au?subject=GameDev Forge prototype">Email Matt</a><a class="btn secondary" href="tel:+61487589629">Call 0487 589 629</a></div></section>
   </main>
-  <footer><span>Email: Mattdonnelly@yahoo.com.au | Perth, WA</span><span>Draft v1 built by NOVA for Matt Donnelly.</span></footer>
+  <footer><div class="wrap">Matt Donnelly · Perth WA · Mattdonnelly@yahoo.com.au · 0487 589 629</div></footer>
 </body>
 </html>

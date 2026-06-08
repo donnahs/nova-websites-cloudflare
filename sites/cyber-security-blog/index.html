@@ -1,132 +1,29 @@
 <!doctype html>
-<html lang='en'>
+<html lang="en-AU">
 <head>
-  <meta charset='utf-8'>
-  <meta name='viewport' content='width=device-width, initial-scale=1'>
-  <title>Cyber Field Notes</title>
-  <meta name='description' content='Hands-on notes for Linux, networking, web security, blue team habits, small-business risk, password hygiene, backups, and incident response basics.'>
-  <link rel='preconnect' href='https://fonts.googleapis.com'>
-  <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
-  <link href='https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap' rel='stylesheet'>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practical Cyber Basics for Small Business | Matt Donnelly</title>
+  <meta name="description" content="Plain-English cyber security basics for small businesses: MFA, backups, phishing response, domain ownership, and simple security hygiene.">
   <style>
-    :root {
-      --bg: #1f1633; --surface: rgba(255,255,255,.10); --text: #ffffff; --muted: #e5e7eb; --accent: #c2ef4e;
-      --shadow: 0 0 0 1px rgba(255,255,255,.14), 0 24px 80px rgba(0,0,0,.28); --max: 1160px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: 'Rubik', system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); }
-    a { color: inherit; text-decoration: none; }
-    .noise { position: fixed; inset: 0; pointer-events:none; opacity:.055; background-image: radial-gradient(circle at 1px 1px, var(--text) 1px, transparent 0); background-size: 24px 24px; }
-    header { position: sticky; top: 0; z-index: 5; backdrop-filter: blur(18px); background: color-mix(in srgb, var(--bg) 84%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent); }
-    .nav { max-width: var(--max); margin: auto; display:flex; align-items:center; justify-content:space-between; min-height:72px; padding:0 22px; }
-    .brand { font-weight:700; letter-spacing:-.04em; display:flex; align-items:center; gap:10px; }
-    .mark { width:28px; height:28px; border-radius:9px; background:var(--accent); box-shadow:0 0 32px color-mix(in srgb, var(--accent) 42%, transparent); }
-    nav { display:flex; gap:22px; color:var(--muted); font-size:14px; font-weight:500; }
-    nav a:hover { color:var(--text); }
-    .hero { max-width: var(--max); margin:auto; padding:96px 22px 72px; display:grid; grid-template-columns: 1.08fr .92fr; gap:44px; align-items:center; }
-    .kicker { color: var(--accent); font-family: 'JetBrains Mono','Azeret Mono','Geist Mono',monospace; text-transform: uppercase; letter-spacing:.12em; font-size:12px; font-weight:700; }
-    h1 { font-size: clamp(46px, 7vw, 92px); line-height:.92; margin:18px 0 22px; letter-spacing:-.07em; text-wrap:balance; }
-    .hero p { font-size: clamp(17px, 2vw, 21px); line-height:1.55; color:var(--muted); max-width:690px; }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
-    .btn { min-height:46px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; padding:0 20px; font-weight:700; box-shadow: var(--shadow); }
-    .btn.primary { background: var(--text); color: var(--bg); }
-    .btn.secondary { background: var(--surface); color: var(--text); }
-    .panel { min-height: 430px; background: var(--surface); border-radius: 28px; box-shadow: var(--shadow); padding:22px; position:relative; overflow:hidden; }
-    .panel:before { content:''; position:absolute; width:280px; height:280px; right:-80px; top:-70px; border-radius:50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 62%, transparent), transparent 67%); filter: blur(5px); opacity:.75; }
-    .mock-window { position:relative; z-index:1; border-radius:20px; background: color-mix(in srgb, var(--bg) 82%, var(--surface)); box-shadow: var(--shadow); overflow:hidden; }
-    .bar { display:flex; gap:7px; padding:14px; border-bottom:1px solid color-mix(in srgb, var(--text) 12%, transparent); }
-    .dot { width:10px; height:10px; border-radius:50%; background:var(--accent); opacity:.8; }
-    .mock-body { padding:22px; display:grid; gap:14px; }
-    .line { height:14px; border-radius:999px; background: color-mix(in srgb, var(--text) 18%, transparent); }
-    .line.big { height:58px; border-radius:16px; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 15%, transparent)); }
-    .mini-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
-    .mini { height:92px; border-radius:18px; background: color-mix(in srgb, var(--text) 9%, transparent); border:1px solid color-mix(in srgb, var(--text) 12%, transparent); }
-    .section { max-width: var(--max); margin:auto; padding:76px 22px; }
-    .section-head { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:26px; }
-    h2 { font-size: clamp(32px, 4vw, 56px); line-height:1; letter-spacing:-.055em; margin:0; max-width:720px; }
-    .section-head p { color:var(--muted); max-width:390px; line-height:1.55; }
-    .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-    .card { padding:22px; border-radius:22px; background:var(--surface); box-shadow:var(--shadow); min-height:244px; }
-    .number { color:var(--accent); font-family:'JetBrains Mono','Azeret Mono','Geist Mono',monospace; font-size:12px; font-weight:700; }
-    .card h3 { font-size:21px; letter-spacing:-.035em; margin:42px 0 12px; }
-    .card p { color:var(--muted); line-height:1.55; margin:0; }
-    .strip { display:grid; gap:12px; }
-    .strip-item { display:grid; grid-template-columns: 220px 1fr; gap:20px; padding:20px 0; border-bottom:1px solid color-mix(in srgb, var(--text) 14%, transparent); }
-    .strip-item strong { color:var(--accent); }
-    .strip-item span { color:var(--muted); line-height:1.55; }
-    blockquote { margin:0; padding:44px; border-radius:28px; background:var(--surface); box-shadow:var(--shadow); font-size:clamp(28px,4vw,54px); line-height:1.05; letter-spacing:-.055em; }
-    footer { max-width: var(--max); margin:auto; padding:40px 22px 70px; color:var(--muted); display:flex; justify-content:space-between; gap:20px; border-top:1px solid color-mix(in srgb, var(--text) 14%, transparent); }
-    @media (max-width: 900px) { .hero { grid-template-columns:1fr; padding-top:62px; } nav { display:none; } .cards { grid-template-columns:1fr 1fr; } .section-head { display:block; } }
-    @media (max-width: 620px) { .cards { grid-template-columns:1fr; } .strip-item { grid-template-columns:1fr; gap:6px; } footer { display:block; } .panel { min-height:310px; } }
-  </style>
+    :root{--bg:#071018;--panel:#101b2a;--panel2:#14243a;--text:#f5f7fb;--muted:#a8b3c7;--line:rgba(255,255,255,.12);--accent:#46f0a8;--accent2:#6ee7ff;--max:1120px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at top left,rgba(70,240,168,.14),transparent 34%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;line-height:1.55}a{color:inherit}.wrap{width:min(var(--max),calc(100% - 28px));margin:auto}.top{position:sticky;top:0;z-index:10;background:rgba(7,16,24,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:950;letter-spacing:-.04em;text-decoration:none}.links{display:flex;gap:14px;flex-wrap:wrap}.links a{color:var(--muted);text-decoration:none;font-weight:800;font-size:14px}.links a:hover{color:var(--text)}.hero{padding:70px 0 34px;display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:center}.kicker{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:7px 10px;color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:950}.kicker:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(70,240,168,.12)}h1{font-size:clamp(38px,7vw,76px);line-height:.96;letter-spacing:-.07em;margin:18px 0}h2{font-size:clamp(28px,4vw,48px);line-height:1;letter-spacing:-.05em;margin:0 0 12px}h3{letter-spacing:-.03em}p{color:var(--muted);max-width:760px}.lead{font-size:clamp(17px,2vw,21px)}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 18px;background:var(--accent);color:#06120c;text-decoration:none;font-weight:950;box-shadow:0 18px 60px rgba(70,240,168,.18)}.btn.secondary{background:var(--panel2);color:var(--text);box-shadow:0 0 0 1px var(--line)}.panel,.card{background:linear-gradient(135deg,rgba(16,27,42,.96),rgba(10,20,33,.96));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 22px 70px rgba(0,0,0,.24)}.section{padding:42px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid.two{grid-template-columns:repeat(2,1fr)}.card{min-height:210px}.card b,.price{color:var(--accent);font-size:26px;display:block;margin-bottom:8px}.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}.list li{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--muted)}.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.proof div{border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(255,255,255,.04)}.proof strong{display:block;font-size:24px;color:var(--text)}.cta{margin:48px 0;padding:28px;border-radius:26px;background:linear-gradient(135deg,rgba(70,240,168,.2),rgba(110,231,255,.12));border:1px solid rgba(70,240,168,.35)}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}.mock{min-height:340px;display:grid;gap:12px}.bar{height:14px;border-radius:999px;background:rgba(255,255,255,.16)}.block{border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--line)}@media(max-width:860px){.hero,.grid,.grid.two,.proof{grid-template-columns:1fr}.links{display:none}.hero{padding-top:42px}.card{min-height:auto}}
+</style>
 </head>
 <body>
-  <div class='noise'></div>
-  <header><div class='nav'><a class='brand' href='#top'><span class='mark'></span>Cyber Field Notes</a><nav><a href='#notes'>Notes</a><a href='#labs'>Labs</a><a href='#checklists'>Checklists</a><a href='#about'>About</a></nav></div></header>
-  <main id='top'>
-    <section class='hero'>
-      <div>
-        <div class='kicker'>Practical cyber security study notes, labs, and small-business safety</div>
-        <h1>Cyber security explained like field work, not corporate theatre.</h1>
-        <p>Hands-on notes for Linux, networking, web security, blue team habits, small-business risk, password hygiene, backups, and incident response basics.</p>
-        <div class='actions'><a class='btn primary' href='mailto:Mattdonnelly@yahoo.com.au'>Read field notes</a><a class='btn secondary' href='#services'>Start the safety checklist</a></div>
-      </div>
-      <aside class='panel' aria-label='Website visual preview'>
-        <div class='mock-window'>
-          <div class='bar'><span class='dot'></span><span class='dot'></span><span class='dot'></span></div>
-          <div class='mock-body'><div class='line big'></div><div class='line' style='width:86%'></div><div class='line' style='width:62%'></div><div class='mini-grid'><div class='mini'></div><div class='mini'></div><div class='mini'></div><div class='mini'></div></div></div>
-        </div>
-      </aside>
+  <header class="top"><nav class="wrap"><a class="brand" href="../hub/">← NOVA Websites</a><div class="links"><a href="#offer">Offer</a><a href="#proof">Proof</a><a href="#contact">Contact</a></div></nav></header>
+  <main>
+    <section class="hero wrap">
+      <div><span class="kicker">Small business cyber basics</span><h1>Cyber security advice that a small business can actually follow.</h1><p class="lead">A Perth-friendly content site for practical security checklists, account recovery, backup sanity checks, and phishing response basics.</p><div class="actions"><a class="btn" href="mailto:Mattdonnelly@yahoo.com.au?subject=Small business cyber check">Request a cyber check</a><a class="btn secondary" href="#offer">View checks</a></div></div>
+      <aside class="panel mock" aria-label="Launch preview"><div class="bar" style="width:44%"></div><div class="block" style="height:92px"></div><div class="grid two"><div class="block" style="height:98px"></div><div class="block" style="height:98px"></div></div><div class="bar" style="width:72%"></div><div class="bar" style="width:58%"></div></aside>
     </section>
-    <section class='section' id='services'>
-      <div class='section-head'><h2>Built around practical outcomes, not filler pages.</h2><p>Each section is written as draft sales/content copy Matt can refine and publish.</p></div>
-      <div class='cards'>
-  <article class='card'>
-    <span class='number'>01</span>
-    <h3>Small Business Basics</h3>
-    <p>Passwords, MFA, backups, email safety, updates, device inventory, and recovery planning.</p>
-  </article>
-
-  <article class='card'>
-    <span class='number'>02</span>
-    <h3>Home Lab Notes</h3>
-    <p>Linux, networking, logging, packet capture, vulnerable labs, and repeatable practice tasks.</p>
-  </article>
-
-  <article class='card'>
-    <span class='number'>03</span>
-    <h3>Blue Team Habits</h3>
-    <p>Detection thinking, triage notes, incident timelines, and practical defensive workflows.</p>
-  </article>
-
-  <article class='card'>
-    <span class='number'>04</span>
-    <h3>Plain-English Guides</h3>
-    <p>No fear-mongering. Explain the actual risk, the fix, and the cost of ignoring it.</p>
-  </article>
-      </div>
-    </section>
-    <section class='section' id='process'>
-      <div class='section-head'><h2>Use this site as a first public proof asset.</h2><p>Ship now, then replace draft copy with real photos, case studies, articles, or offers.</p></div>
-      <div class='strip'>
-  <div class='strip-item'>
-    <strong>First article</strong>
-    <span>The small-business cyber checklist I would run before buying any security tool.</span>
-  </div>
-
-  <div class='strip-item'>
-    <strong>Career angle</strong>
-    <span>Use this as a public learning portfolio for cyber, electronics, and technician roles.</span>
-  </div>
-
-  <div class='strip-item'>
-    <strong>Service angle</strong>
-    <span>Offer a $99 safety check for local small businesses once the checklist is polished.</span>
-  </div></div>
-    </section>
-    <section class='section'><blockquote>Security starts with boring things done consistently.</blockquote></section>
+    <section class="section wrap" id="offer"><h2>Small-business cyber basics written for action, not fear.</h2><div class="grid">
+<article class="card"><b>01</b><h3>Password + MFA cleanup</h3><p>Practical account hardening for email, banking, domains, social media, and admin systems.</p></article>
+<article class="card"><b>02</b><h3>Backup sanity checks</h3><p>Make sure backups exist, restore, and are not all connected to the same ransomware blast radius.</p></article>
+<article class="card"><b>03</b><h3>Phishing response</h3><p>Plain-English steps for suspicious emails, fake invoices, compromised accounts, and staff mistakes.</p></article>
+</div></section><section class="section wrap" id="proof"><h2>Starter article queue</h2><ul class="list"><li>The 30-minute security check for Perth sole traders.</li><li>What to do when a staff email account gets phished.</li><li>Backups: the boring thing that saves the business.</li><li>Domain and website ownership checklist.</li></ul></section>
+    <section class="wrap cta" id="contact"><h2>Ship it small. Prove it with one real customer.</h2><p>Built by Matt + NOVA as a lean Perth-first launch asset. For paid work, start with a fixed-scope setup, demo, or audit — no bloated agency package.</p><div class="actions"><a class="btn" href="mailto:Mattdonnelly@yahoo.com.au?subject=Small business cyber check">Email Matt</a><a class="btn secondary" href="tel:+61487589629">Call 0487 589 629</a></div></section>
   </main>
-  <footer><span>Educational content only. No exploit instructions against real systems.</span><span>Draft v1 built by NOVA for Matt Donnelly.</span></footer>
+  <footer><div class="wrap">Matt Donnelly · Perth WA · Mattdonnelly@yahoo.com.au · 0487 589 629</div></footer>
 </body>
 </html>

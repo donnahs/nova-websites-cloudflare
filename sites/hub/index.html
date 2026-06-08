@@ -1,13 +1,307 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVA Websites Hub</title><style>
-body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#071018;color:#f5f7fb;margin:0;padding:24px}main{max-width:900px;margin:auto}.card{background:#101b2a;border:1px solid #24344d;border-radius:16px;padding:18px;margin:12px 0}a{color:#6ee7ff;font-weight:700}code{background:#172235;padding:2px 6px;border-radius:6px}.grid{display:grid;gap:12px}@media(min-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
-</style></head><body><main><h1>NOVA Websites Hub</h1><p>Cloudflare Pages monorepo for Matt Donnelly websites. Each card is deployed as a separate Pages project using its folder as the root directory.</p><div class="grid">
-<div class="card"><h2>ai-enabled-dev-shop</h2><p>Root directory: <code>sites/ai-enabled-dev-shop</code></p><p><a href="../ai-enabled-dev-shop/">Open local copy</a></p></div>
-<div class="card"><h2>perth-tech-care</h2><p>Root directory: <code>sites/perth-tech-care</code></p><p><a href="../perth-tech-care/">Open local copy</a></p></div>
-<div class="card"><h2>game-design</h2><p>Root directory: <code>sites/game-design</code></p><p><a href="../game-design/">Open local copy</a></p></div>
-<div class="card"><h2>perth-it-business</h2><p>Root directory: <code>sites/perth-it-business</code></p><p><a href="../perth-it-business/">Open local copy</a></p></div>
-<div class="card"><h2>pokemon-tcg-blog</h2><p>Root directory: <code>sites/pokemon-tcg-blog</code></p><p><a href="../pokemon-tcg-blog/">Open local copy</a></p></div>
-<div class="card"><h2>cyber-security-blog</h2><p>Root directory: <code>sites/cyber-security-blog</code></p><p><a href="../cyber-security-blog/">Open local copy</a></p></div>
-<div class="card"><h2>customer-support-agent</h2><p>Root directory: <code>sites/customer-support-agent</code></p><p><a href="../customer-support-agent/">Open local copy</a></p></div>
-<div class="card"><h2>lead-rescue</h2><p>Root directory: <code>sites/lead-rescue</code></p><p><a href="../lead-rescue/">Open local copy</a></p></div>
-</div></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOVA Websites Hub | Matt Donnelly's Digital Portfolio</title>
+  <meta name="description" content="Central hub for Matt Donnelly's digital services and content: AI-enabled development, Perth tech support, lead rescue systems, game design, and more.">
+  <style>
+    :root {
+      --bg: #071018; --surface: #101b2a; --text: #f5f7fb; --muted: #9ca3af;
+      --accent: #6ee7ff; --accent-dark: #0891b2; --line: #24344d;
+      --shadow: 0 20px 60px rgba(7, 16, 24, 0.8);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #071018 0%, #0f1629 100%);
+      color: var(--text); margin: 0; line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 16, 24, 0.9);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1200px; margin: auto; display: flex;
+      justify-content: space-between; align-items: center;
+      padding: 18px 24px;
+    }
+    .brand {
+      font-weight: 800; font-size: 24px; letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a {
+      color: var(--muted); font-weight: 500; font-size: 14px;
+      padding: 8px 16px; border-radius: 8px; transition: all 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); background: rgba(110, 231, 255, 0.1); }
+
+    main { max-width: 1200px; margin: auto; padding: 60px 24px; }
+
+    .hero { text-align: center; margin-bottom: 80px; }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 72px); font-weight: 900;
+      margin: 0 0 24px; letter-spacing: -0.04em;
+      background: linear-gradient(135deg, var(--text), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 20px; color: var(--muted); max-width: 600px;
+      margin: 0 auto 40px;
+    }
+    .hero .cta {
+      display: inline-flex; padding: 16px 32px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #071018; font-weight: 700; border-radius: 12px;
+      box-shadow: var(--shadow); transition: transform 0.2s;
+    }
+    .hero .cta:hover { transform: translateY(-2px); }
+
+    .section-title {
+      font-size: 32px; font-weight: 800; margin: 0 0 16px;
+      text-align: center; letter-spacing: -0.02em;
+    }
+    .section-subtitle {
+      text-align: center; color: var(--muted); margin: 0 0 48px;
+      font-size: 18px;
+    }
+
+    .services { margin-bottom: 80px; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 24px; margin-bottom: 48px;
+    }
+    .service-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 32px; position: relative; overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 32px 80px rgba(110, 231, 255, 0.15);
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--accent), #8b5cf6);
+    }
+    .service-card h3 {
+      font-size: 24px; font-weight: 700; margin: 0 0 12px;
+      color: var(--accent);
+    }
+    .service-card p {
+      color: var(--muted); margin: 0 0 20px;
+    }
+    .service-card .price {
+      font-weight: 700; font-size: 18px; color: var(--text); margin-bottom: 16px;
+    }
+    .service-link {
+      display: inline-flex; padding: 12px 24px;
+      background: rgba(110, 231, 255, 0.1); color: var(--accent);
+      border: 1px solid var(--accent); border-radius: 8px;
+      font-weight: 600; transition: all 0.2s;
+    }
+    .service-link:hover {
+      background: var(--accent); color: #071018;
+    }
+
+    .sites { margin-bottom: 80px; }
+    .sites-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .site-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 12px; padding: 24px; transition: all 0.3s;
+    }
+    .site-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .site-card h3 {
+      font-size: 18px; font-weight: 600; margin: 0 0 8px;
+    }
+    .site-card p {
+      color: var(--muted); font-size: 14px; margin: 0 0 16px;
+    }
+    .site-card .path {
+      font-family: ui-monospace, 'Menlo', monospace;
+      font-size: 12px; color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px 8px; border-radius: 4px; margin-bottom: 12px;
+    }
+    .site-card a {
+      color: var(--accent); font-weight: 500; font-size: 14px;
+    }
+    .site-card a:hover { text-decoration: underline; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 24px; text-align: center;
+      color: var(--muted);
+    }
+
+    .contact {
+      background: var(--surface); border-radius: 16px;
+      padding: 40px; text-align: center; margin-top: 60px;
+    }
+    .contact h2 { margin: 0 0 16px; }
+    .contact p { color: var(--muted); margin: 0 0 24px; }
+    .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .contact-links a {
+      padding: 12px 24px; background: rgba(110, 231, 255, 0.1);
+      border: 1px solid var(--accent); border-radius: 8px; color: var(--accent);
+      font-weight: 500; transition: all 0.2s;
+    }
+    .contact-links a:hover { background: var(--accent); color: #071018; }
+
+    @media (max-width: 768px) {
+      .nav { flex-direction: column; gap: 16px; }
+      .nav-links { flex-wrap: wrap; justify-content: center; }
+      .hero h1 { font-size: 36px; }
+      .services-grid, .sites-grid { grid-template-columns: 1fr; }
+      .contact-links { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="brand">NOVA Hub</div>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#sites">All Sites</a>
+        <a href="#contact">Contact</a>
+        <a href="mailto:mattdonnelly@yahoo.com.au">Email</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Matt Donnelly's Digital Services</h1>
+      <p>AI-enabled development, Perth tech support, lead rescue systems, content creation, and game design. Professional solutions for real business problems.</p>
+      <a href="#services" class="cta">Explore Services</a>
+    </section>
+
+    <section class="services" id="services">
+      <h2 class="section-title">Professional Services</h2>
+      <p class="section-subtitle">Money-facing solutions for Perth businesses and beyond</p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Lead Rescue System</h3>
+          <p>Stop losing jobs to missed enquiries. AI-assisted lead capture, urgent flags, drafted replies, and manual approval workflow.</p>
+          <div class="price">$299 audit • $999 setup • $199/mo care</div>
+          <a href="../lead-rescue/" class="service-link">Book Lead Audit</a>
+        </div>
+
+        <div class="service-card">
+          <h3>Perth Tech Care</h3>
+          <p>Practical IT support for Perth small businesses. Email, Microsoft 365, Wi-Fi, printers, backups, websites, and day-to-day tech help.</p>
+          <div class="price">From $150/call • Support packages available</div>
+          <a href="../perth-tech-care/" class="service-link">Get IT Support</a>
+        </div>
+
+        <div class="service-card">
+          <h3>AI-Enabled Development</h3>
+          <p>Custom software, automation, and AI integration. From simple websites to complex business systems. No agency fluff.</p>
+          <div class="price">Project-based • Free consultation</div>
+          <a href="../ai-enabled-dev-shop/" class="service-link">Discuss Project</a>
+        </div>
+
+        <div class="service-card">
+          <h3>Game Design Consulting</h3>
+          <p>Playable loops, card systems, RPG mechanics, prototype tools, and technical game documents for indie teams and educators.</p>
+          <div class="price">$100/hour • Fixed-price projects</div>
+          <a href="../game-design/" class="service-link">View Portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sites" id="sites">
+      <h2 class="section-title">All Sites & Tools</h2>
+      <p class="section-subtitle">Cloudflare Pages deployment structure - each folder deploys independently</p>
+
+      <div class="sites-grid">
+        <div class="site-card">
+          <h3>Customer Support Agent</h3>
+          <p>Internal AI tool for customer message classification and response drafting</p>
+          <div class="path">sites/customer-support-agent</div>
+          <a href="../customer-support-agent/">Open Tool →</a>
+        </div>
+
+        <div class="site-card">
+          <h3>Lead Rescue</h3>
+          <p>Perth small business lead capture and follow-up system</p>
+          <div class="path">sites/lead-rescue</div>
+          <a href="../lead-rescue/">View Service →</a>
+        </div>
+
+        <div class="site-card">
+          <h3>Perth Tech Care</h3>
+          <p>Remote and onsite IT support for Perth small businesses</p>
+          <div class="path">sites/perth-tech-care</div>
+          <a href="../perth-tech-care/">Get Support →</a>
+        </div>
+
+        <div class="site-card">
+          <h3>Perth IT Business</h3>
+          <p>Simple websites, troubleshooting, and workflow cleanup</p>
+          <div class="path">sites/perth-it-business</div>
+          <a href="../perth-it-business/">Learn More →</a>
+        </div>
+
+        <div class="site-card">
+          <h3>AI Dev Shop</h3>
+          <p>Custom software and AI integration for business automation</p>
+          <div class="path">sites/ai-enabled-dev-shop</div>
+          <a href="../ai-enabled-dev-shop/">Explore Services →</a>
+        </div>
+
+        <div class="site-card">
+          <h3>Prize Map TCG</h3>
+          <p>Pokemon TCG match journals, deck testing, and competitive prep</p>
+          <div class="path">sites/pokemon-tcg-blog</div>
+          <a href="../pokemon-tcg-blog/">Read Articles →</a>
+        </div>
+
+        <div class="site-card">
+          <h3>Cyber Field Notes</h3>
+          <p>Hands-on cybersecurity notes and small business security practices</p>
+          <div class="path">sites/cyber-security-blog</div>
+          <a href="../cyber-security-blog/">Browse Notes →</a>
+        </div>
+
+        <div class="site-card">
+          <h3>Game Design Portfolio</h3>
+          <p>Playable loops, mechanics design, and prototype development</p>
+          <div class="path">sites/game-design</div>
+          <a href="../game-design/">View Work →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Ready to Start?</h2>
+      <p>Get in touch for a free consultation on your tech needs, lead generation, or development project.</p>
+      <div class="contact-links">
+        <a href="mailto:mattdonnelly@yahoo.com.au?subject=NOVA%20Services%20Enquiry">Email Matt</a>
+        <a href="../lead-rescue/">Lead Audit</a>
+        <a href="../perth-tech-care/">IT Support</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Matt Donnelly / NOVA. All sites deployed via Cloudflare Pages.</p>
+  </footer>
+</body>
+</html>
